@@ -5,6 +5,31 @@ import botIcon from '../assets/head-sm.svg';
 import botEyes from '../assets/head-eyes.svg';
 import './max.css';
 
+// Backend base URL. Set REACT_APP_MAX_API_URL at build time for production
+// (e.g. https://max.example.com/api); defaults to the local Rasa server.
+const MAX_API_URL = (process.env.REACT_APP_MAX_API_URL || 'http://localhost:5005').replace(/\/$/, '');
+const REQUEST_TIMEOUT_MS = 15000;
+const MAX_INPUT_LENGTH = 300;
+
+// Shown when the backend answers but has no response for the message
+// (NLU fallback with no fallback rule in the trained model).
+const NO_ANSWER_MSG = "Query not recognized. My programming covers Matt's work, skills, projects, education and contact details. Please rephrase your inquiry.";
+
+// One conversation per browser tab, so visitors never share a Rasa tracker.
+function getSenderId() {
+    const key = 'maxSenderId';
+    try {
+        let id = window.sessionStorage.getItem(key);
+        if (!id) {
+            id = 'web-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+            window.sessionStorage.setItem(key, id);
+        }
+        return id;
+    } catch (e) {
+        return 'web-' + Math.random().toString(36).slice(2);
+    }
+}
+
 function Basic(){
     const [chat,setChat] = useState([]);
     const [inputMessage,setInputMessage] = useState('');
@@ -15,15 +40,6 @@ function Basic(){
 
     const [headerClass, setHeaderClass] = useState('cardHeader'); // State for managing header class
     const messageAreaRef = useRef(null); // Ref for the message area
-
-    useEffect(()=>{
-   
-        console.log("called");
-        const objDiv = document.getElementById('messageArea');
-        objDiv.scrollTop = objDiv.scrollHeight;
-        
-    
-    },[chat])
 
     useEffect(() => {
         // Initial blinking on page load
@@ -63,7 +79,6 @@ function Basic(){
     }, [botTyping]);
 
     useEffect(()=>{
-            console.log("called");
             const objDiv = document.getElementById('messageArea');
             objDiv.scrollTop = objDiv.scrollHeight;
         },[chat])
@@ -88,15 +103,16 @@ function Basic(){
 
     const handleSubmit=(evt)=>{
         evt.preventDefault();
-        const name = "MaxInfoBot";
-        const request_temp = {sender : "user", sender_id : name , msg : inputMessage};
-        
-        if(inputMessage !== ""){
-            
+        const name = getSenderId();
+        const message = inputMessage.trim();
+        const request_temp = {sender : "user", sender_id : name , msg : message};
+
+        if(message !== ""){
+            if (botTyping) return; // one request in flight at a time
             setChat(chat => [...chat, request_temp]);
             setbotTyping(true);
             setInputMessage('');
-            rasaAPI(name,inputMessage);
+            rasaAPI(name,message);
         }
         else{
             window.alert("Please enter valid message");
@@ -105,43 +121,46 @@ function Basic(){
     }
 
     const rasaAPI = async function handleClick(name, msg) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
         try {
-            const response = await fetch('http://localhost:5005/webhooks/rest/webhook', {
+            const response = await fetch(`${MAX_API_URL}/webhooks/rest/webhook`, {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/json',
                     'Content-Type': 'application/json',
-                    'charset': 'UTF-8',
                 },
-                credentials: "same-origin",
+                credentials: "omit",
+                signal: controller.signal,
                 body: JSON.stringify({ "sender": name, "message": msg }),
             });
-    
+
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
-    
+
             const data = await response.json();
-    
-            if (data && data.length > 0) {
-                const temp = data[0];
-                const recipient_id = temp["recipient_id"];
-                const recipient_msg = temp["text"];
-                const response_temp = { sender: "bot", recipient_id: recipient_id, msg: recipient_msg };
-                setbotTyping(false);
-                setChat(chat => [...chat, response_temp]);
+
+            // Rasa can return several messages per turn (text and/or image).
+            const botMessages = (Array.isArray(data) ? data : [])
+                .filter(m => m && (m.text || m.image))
+                .map(m => ({ sender: "bot", recipient_id: m.recipient_id, msg: m.text, image: m.image }));
+            if (botMessages.length === 0) {
+                botMessages.push({ sender: "bot", msg: NO_ANSWER_MSG });
             }
+            setbotTyping(false);
+            setChat(chat => [...chat, ...botMessages]);
         } catch (error) {
-            console.error('Error:', error);
+            console.error('MAX backend unavailable:', error.name);
             const errorMsg = { sender: "bot", msg: `Sorry, human, I'm down or having technical difficulties. However, here is Matt's contact information:
             Phone Number: 480.216.8765
             Email: mgp271@gmail.com` };
             setbotTyping(false);
             setChat(chat => [...chat, errorMsg]);
+        } finally {
+            clearTimeout(timeout);
         }
-    }    
-
-    console.log(chat);
+    }
 
     const stylecard = {
         maxWidth : '100%',
@@ -199,7 +218,10 @@ function Basic(){
                                             
                                             <div className= 'msgalignstart'>
                                                 <img className="botIcon" style={{padding: '5px'}} src={botIcon} height="58px" width="58px" alt="botIcon" />
-                                                <h5 className="botmsg">{user.msg}</h5>
+                                                <h5 className="botmsg">
+                                                    {user.msg}
+                                                    {user.image ? <img src={user.image} alt="" style={{display: 'block', maxWidth: '100%', marginTop: user.msg ? '10px' : 0, borderRadius: '10px'}} /> : null}
+                                                </h5>
                                             </div>
                                         
                                         )
@@ -220,7 +242,7 @@ function Basic(){
                         <div className="row">
                             <form className="form" style={{display: 'flex', justifyContent: 'space-evenly'}} onSubmit={handleSubmit}>
                                 <div className="w-100" style={{marginRight:'15px'}}>
-                                    <input onChange={e => setInputMessage(e.target.value)} value={inputMessage} type="text" className="msginp"></input>
+                                    <input onChange={e => setInputMessage(e.target.value)} value={inputMessage} type="text" className="msginp" maxLength={MAX_INPUT_LENGTH} aria-label="Message MAX"></input>
                                 </div>
                                 <div className="cola">
                                     <button type="submit" className="circleBtn" ><IoMdSend className="sendBtn" /></button>

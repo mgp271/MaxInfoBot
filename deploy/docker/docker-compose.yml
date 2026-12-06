@@ -1,0 +1,42 @@
+# Option B: single-server Docker Compose. NOT VERIFIED in MAX-001 (Docker was not
+# available on the restoration workstation). Verify image tags exist before use.
+# Run from this folder:  docker compose up -d
+# nginx on the host (deploy/nginx/max.conf) proxies to 127.0.0.1:5005 exactly as in Option A.
+services:
+  rasa:
+    image: rasa/rasa:3.5.17          # same version that trained the model
+    command: >
+      run -i 0.0.0.0 -p 5005
+      --cors https://max.example.com
+      -m /app/models
+      --endpoints /app/deploy/endpoints.yml
+      --credentials /app/deploy/credentials.prod.yml
+    volumes:
+      - ../../max/models:/app/models:ro
+      - ./endpoints.yml:/app/deploy/endpoints.yml:ro
+      - ../credentials.prod.yml:/app/deploy/credentials.prod.yml:ro
+    environment:
+      RASA_TELEMETRY_ENABLED: "false"
+    ports:
+      - "127.0.0.1:5005:5005"         # loopback only; nginx is the public entry point
+    depends_on: [actions]
+    restart: unless-stopped
+    mem_limit: 2200m
+    read_only: true
+    tmpfs: [/tmp, /.config]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+  actions:
+    build:
+      context: ../../max
+      dockerfile: ../deploy/docker/actions.Dockerfile
+    # No "ports": reachable only by the rasa service on the internal compose network.
+    environment:
+      RASA_TELEMETRY_ENABLED: "false"
+    restart: unless-stopped
+    mem_limit: 500m
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }

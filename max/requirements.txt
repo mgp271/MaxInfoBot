@@ -1,0 +1,9 @@
+# MAX backend dependencies (MAX-001 restoration, verified 2026-12-05).
+# Python 3.10.x is required: Rasa 3.5 supports Python 3.8-3.10 only.
+# rasa==3.5.17 is the exact version that trained models/20240723-162716-soluble-exit.tar.gz.
+rasa==3.5.17
+rasa-sdk==3.5.1
+# Used by actions/actions.py (was missing from the original install notes).
+pandas==2.0.3
+# setuptools>=70 removed pkg_resources, which Rasa 3.5 imports at startup.
+setuptools==69.5.1

@@ -1,16 +1,6 @@
-I)installing rasa
->conda deactivate
->conda create -n rasaenv
->conda activate rasaenv
->pip install rasa
->rasa init
-(install in current directory)
+These old notes are out of date and unsafe:
+- "rasa init" overwrites MAX's training data.
+- "--cors * --enable-api" exposes Rasa's management API to anyone.
 
-
-II)to communicate with rasa in cmd
->rasa shell
-
-II)running rasa end points:
-(rasaenv) E:\Automation\Bots\PersonalBot\Rasa>rasa run --cors "*" --enable-api
-
-(rasaenv) E:\Automation\Bots\PersonalBot\Rasa>rasa run actions
+See README.md for current installation and operating instructions
+(Windows: double-click start-max.cmd).

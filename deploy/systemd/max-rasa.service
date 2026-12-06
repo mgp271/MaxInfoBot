@@ -1,0 +1,50 @@
+# MAX Rasa server (Option A: native). Install to /etc/systemd/system/.
+# Replace max.example.com with the real MAX subdomain.
+[Unit]
+Description=MAX Rasa server (REST channel only)
+After=network-online.target max-actions.service
+Wants=network-online.target max-actions.service
+
+[Service]
+Type=simple
+User=max
+Group=max
+WorkingDirectory=/opt/max/current/max
+Environment=RASA_TELEMETRY_ENABLED=false
+Environment=HOME=/var/lib/max
+Environment=MPLCONFIGDIR=/var/lib/max/mpl
+Environment=TF_CPP_MIN_LOG_LEVEL=2
+# Loopback only; nginx is the sole public entry point. --enable-api is deliberately absent.
+ExecStart=/opt/max/venv/bin/rasa run \
+    -i 127.0.0.1 -p 5005 \
+    --cors https://max.example.com \
+    -m /opt/max/current/max/models \
+    --endpoints /opt/max/current/max/endpoints.yml \
+    --credentials /opt/max/current/deploy/credentials.prod.yml
+Restart=on-failure
+RestartSec=10
+# Model load takes 30-90 s.
+TimeoutStartSec=180
+# The in-memory tracker store grows with every conversation; recycle weekly.
+RuntimeMaxSec=7d
+MemoryHigh=1600M
+MemoryMax=2200M
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+StateDirectory=max
+ReadOnlyPaths=/opt/max
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

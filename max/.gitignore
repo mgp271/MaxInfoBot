@@ -119,3 +119,5 @@ travis_gcloud_auth.json
 
 # rasa cache
 .rasa
+# rasa test output
+results/

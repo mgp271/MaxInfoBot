@@ -11,7 +11,7 @@ h2 {
     font-weight: 700;
 
     span {
-        color: #c9282a;
+        color: #3170d2;
         font-size: 35px;
         font-weight: 700;
     }
@@ -66,7 +66,7 @@ h2 {
     border-radius: 50px;
     margin: 5px;
     border: none;
-    background-color: #c9282a;
+    background-color: #3170d2;
     width: 100%;
 
     @media screen and (min-width: 320px) { 
@@ -118,7 +118,7 @@ h2 {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #c9282a;
+    background-color: #3170d2;
     padding-left: 15px;
     padding-right: 15px;
     height:auto;
