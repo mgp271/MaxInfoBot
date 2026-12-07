@@ -109,7 +109,7 @@ Open **http://localhost:3000**. Not the live site: it cannot reach a backend run
 - "Hello"
 - "What is Matt's job title?" / "What skills does Matt have?" / "What are Matt's projects?"
 - "Where did Matt go to college?" / "What did Matt major in?"
-- "What is Matt's email?"
+- "What is Matt's email?" (phone and email questions get a link to Matt's LinkedIn profile, taken from the `linkedin` column of `resume.csv`)
 
 Questions need Matt's name. "Matt", "matt's", "matts", "Matthew" and "Number 2" all work. Questions MAX was not trained on get the reply "Query not recognized…".
 

@@ -48,10 +48,9 @@ class ActionGetContactInfo(Action):
                 name = detail['name']
                 latest_intent = tracker.latest_message['intent'].get('name')
 
-                if latest_intent == "ask_phone":
-                    message = f"{detail['phone']}"
-                elif latest_intent == "ask_email":
-                    message = f"{detail['email']}"
+                # Phone and email are not shared; visitors are sent to LinkedIn.
+                if latest_intent in ("ask_phone", "ask_email"):
+                    message = f"The best way to reach {name} is on LinkedIn: {detail['linkedin']}"
                 else:
                     message = f"I don't have contact information for {name}."
             else:

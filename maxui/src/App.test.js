@@ -63,6 +63,20 @@ test('degrades gracefully when the backend is down', async () => {
   render(<App />);
   send('hello');
   expect(await screen.findByText(/I'm down or having technical difficulties/i)).toBeInTheDocument();
+  const link = screen.getByRole('link', { name: /linkedin\.com\/in\/matthewgarypage/ });
+  expect(link).toHaveAttribute('target', '_blank');
+  expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+});
+
+test('turns addresses in bot replies into links', async () => {
+  mockFetchOnce(() => Promise.resolve({
+    ok: true,
+    json: () => Promise.resolve([{ text: 'Reach Matt on LinkedIn: https://www.linkedin.com/in/matthewgarypage/' }]),
+  }));
+  render(<App />);
+  send("What is Matt's email?");
+  const link = await screen.findByRole('link', { name: 'https://www.linkedin.com/in/matthewgarypage/' });
+  expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/matthewgarypage/');
 });
 
 test('degrades gracefully on HTTP errors (e.g. rate limited)', async () => {

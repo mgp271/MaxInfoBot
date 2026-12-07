@@ -32,8 +32,8 @@ def expect(column, chars=12):
 # (question, text the reply must contain; None = just report the reply)
 CASES = [
     ("hello", "I am Max"),
-    ("What is Matt's phone number?", expect("phone")),
-    ("What is Matt's email?", expect("email")),
+    ("What is Matt's phone number?", expect("linkedin", 100)),   # phone/email -> LinkedIn
+    ("What is Matt's email?", expect("linkedin", 100)),
     ("Tell me about Matt", expect("summary")),
     ("What are Matt's hobbies?", expect("hobbies")),
     ("Where does Matt work?", expect("company")),

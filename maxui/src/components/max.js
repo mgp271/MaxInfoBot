@@ -15,6 +15,19 @@ const MAX_INPUT_LENGTH = 300;
 // (NLU fallback with no fallback rule in the trained model).
 const NO_ANSWER_MSG = "Query not recognized. My programming covers Matt's work, skills, projects, education and contact details. Please rephrase your inquiry.";
 
+const LINKEDIN_URL = 'https://www.linkedin.com/in/matthewgarypage/';
+
+// Bot replies are plain text; turn any https:// address in them into a link.
+// React escapes the text, so this never injects HTML.
+function linkify(text) {
+    if (!text) return text;
+    return text.split(/(https:\/\/[^\s]+)/g).map((part, i) =>
+        i % 2 === 1
+            ? <a key={i} href={part} target="_blank" rel="noopener noreferrer">{part}</a>
+            : part
+    );
+}
+
 // One conversation per browser tab, so visitors never share a Rasa tracker.
 function getSenderId() {
     const key = 'maxSenderId';
@@ -152,9 +165,7 @@ function Basic(){
             setChat(chat => [...chat, ...botMessages]);
         } catch (error) {
             console.error('MAX backend unavailable:', error.name);
-            const errorMsg = { sender: "bot", msg: `Sorry, human, I'm down or having technical difficulties. However, here is Matt's contact information:
-            Phone Number: 480.216.8765
-            Email: mgp271@gmail.com` };
+            const errorMsg = { sender: "bot", msg: `Sorry, human, I'm down or having technical difficulties. You can reach Matt on LinkedIn: ${LINKEDIN_URL}` };
             setbotTyping(false);
             setChat(chat => [...chat, errorMsg]);
         } finally {
@@ -219,7 +230,7 @@ function Basic(){
                                             <div className= 'msgalignstart'>
                                                 <img className="botIcon" style={{padding: '5px'}} src={botIcon} height="58px" width="58px" alt="botIcon" />
                                                 <h5 className="botmsg">
-                                                    {user.msg}
+                                                    {linkify(user.msg)}
                                                     {user.image ? <img src={user.image} alt="" style={{display: 'block', maxWidth: '100%', marginTop: user.msg ? '10px' : 0, borderRadius: '10px'}} /> : null}
                                                 </h5>
                                             </div>
