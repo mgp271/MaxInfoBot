@@ -1,37 +1,33 @@
-<svg width="66" height="66" viewBox="0 0 66 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g filter="url(#filter0_d_602_36)">
-<circle cx="33" cy="29" r="29" fill="url(#paint0_linear_602_36)"/>
-<circle cx="33" cy="29" r="28.5" stroke="#C9282A"/>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="66px" height="66px" viewBox="0 0 66 66" enable-background="new 0 0 66 66" xml:space="preserve">
+<g>
+	
+		<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="32.9995" y1="1450" x2="32.9995" y2="1508" gradientTransform="matrix(1 0 0 1 0 -1450)">
+		<stop  offset="0" style="stop-color:#3C6698"/>
+		<stop  offset="1" style="stop-color:#000000"/>
+	</linearGradient>
+	<circle fill="url(#SVGID_1_)" cx="33" cy="29" r="29"/>
+	<circle fill="none" stroke="#3270D4" cx="33" cy="29" r="28.5"/>
 </g>
-<path d="M52.6452 37.9755V40.305H13.043V36.8107C15.3726 30.521 20.218 17.5688 20.9634 16.0779C21.7089 14.587 25.7778 14.3695 27.7191 14.4471C30.2816 14.3695 36.3384 14.2608 40.0657 14.4471C43.7929 14.6335 44.88 16.2331 44.9577 17.0096L52.6452 37.9755Z" fill="url(#paint1_linear_602_36)"/>
-<path d="M33.2128 21.5657C27.2492 21.5657 24.6712 20.7891 24.1276 20.4009C23.5259 22.0316 23.5259 24.3611 24.9236 25.06C29.4274 25.1376 39.9126 25.06 41.2304 25.06C43.56 25.06 42.4338 20.1679 41.8321 20.4009C41.2304 20.6338 40.6673 21.5657 33.2128 21.5657Z" fill="url(#paint2_linear_602_36)" stroke="#470D0D"/>
-<path d="M8.98926 42.8764L13.3548 38.9785H52.4893L57.7903 41.785C52.0215 54.1022 38.457 57.4283 33.7796 56.9086C18.9366 57.2828 11.0681 47.7097 8.98926 42.8764Z" fill="url(#paint3_linear_602_36)"/>
-<defs>
-<filter id="filter0_d_602_36" x="0" y="0" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="4"/>
-<feGaussianBlur stdDeviation="2"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_602_36"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_602_36" result="shape"/>
-</filter>
-<linearGradient id="paint0_linear_602_36" x1="33" y1="0" x2="33" y2="58" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3C6698"/>
-<stop offset="1"/>
+<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="32.8433" y1="1464.3457" x2="32.8433" y2="1490.3047" gradientTransform="matrix(1 0 0 1 0 -1450)">
+	<stop  offset="0" style="stop-color:#181719"/>
+	<stop  offset="1" style="stop-color:#000000"/>
 </linearGradient>
-<linearGradient id="paint1_linear_602_36" x1="32.8441" y1="14.3442" x2="32.8441" y2="40.305" gradientUnits="userSpaceOnUse">
-<stop stop-color="#181719"/>
-<stop offset="1"/>
+<path fill="url(#SVGID_2_)" d="M52.645,37.977v2.328H13.043v-3.494c2.33-6.29,7.175-19.242,7.92-20.729
+	c0.746-1.491,4.814-1.708,6.756-1.631c2.563-0.078,8.619-0.188,12.347,0c3.727,0.186,4.813,1.786,4.891,2.563L52.645,37.977z"/>
+<linearGradient id="SVGID_3_" gradientUnits="userSpaceOnUse" x1="33.1919" y1="1471.7988" x2="33.1919" y2="1475.0602" gradientTransform="matrix(1 0 0 1 0 -1450)">
+	<stop  offset="0" style="stop-color:#FFFFFF"/>
+	<stop  offset="1" style="stop-color:#326D92"/>
 </linearGradient>
-<linearGradient id="paint2_linear_602_36" x1="32.6111" y1="21.7986" x2="32.6111" y2="25.06" gradientUnits="userSpaceOnUse">
-<stop stop-color="#C9282A"/>
-<stop offset="1" stop-color="#631415"/>
+<path fill="url(#SVGID_3_)" d="M33.213,21.565c-5.964,0-8.542-0.776-9.085-1.165c-0.602,1.631-0.602,3.96,0.796,4.659
+	c4.503,0.078,14.988,0,16.307,0c2.33,0,1.203-4.892,0.604-4.659S40.668,21.565,33.213,21.565z"/>
+<linearGradient id="SVGID_4_" gradientUnits="userSpaceOnUse" x1="33.3896" y1="1488.9785" x2="33.3896" y2="1506.9629" gradientTransform="matrix(1 0 0 1 0 -1450)">
+	<stop  offset="0" style="stop-color:#000000"/>
+	<stop  offset="1" style="stop-color:#181719"/>
 </linearGradient>
-<linearGradient id="paint3_linear_602_36" x1="33.3898" y1="38.9785" x2="33.3898" y2="56.9598" gradientUnits="userSpaceOnUse">
-<stop/>
-<stop offset="1" stop-color="#181719"/>
-</linearGradient>
-</defs>
+<path fill="url(#SVGID_4_)" d="M8.989,42.877l4.366-3.898h39.133l5.303,2.81c-5.77,12.313-19.334,15.646-24.012,15.123
+	C18.937,57.283,11.068,47.71,8.989,42.877z"/>
 </svg>

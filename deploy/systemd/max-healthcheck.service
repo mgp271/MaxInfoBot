@@ -1,0 +1,6 @@
+[Unit]
+Description=MAX end-to-end health check (restarts MAX if it stops answering)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/max/current/deploy/healthcheck.sh

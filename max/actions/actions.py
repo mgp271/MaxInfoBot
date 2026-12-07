@@ -1,7 +1,36 @@
+import re
 import pandas as pd
-from typing import Any, Text, Dict, List
+from typing import Any, Text, Dict, List, Optional
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
+
+# Other ways visitors refer to a person in resume.csv (all lowercase).
+NAME_ALIASES = {
+    "number 2": "matt",
+    "matthew": "matt",
+    "matt page": "matt",
+    "matthew page": "matt",
+}
+
+
+def normalize_name(raw: Optional[Text]) -> Text:
+    """'Matt', 'matt's', 'Matt’s', 'matts', 'MATTS'' -> 'matt'."""
+    name = (raw or "").strip().lower()
+    name = name.replace("’", "'").replace("`", "'")  # curly/backtick apostrophes
+    name = re.sub(r"\s+", " ", name)
+    name = re.sub(r"'s?$", "", name)                       # possessive: matt's / matts'
+    return NAME_ALIASES.get(name, name)
+
+
+def find_records(df: pd.DataFrame, raw_name: Text) -> List[Dict[Text, Any]]:
+    """Rows of resume.csv for the person the visitor named, tolerating case,
+    apostrophes, a possessive 's' without apostrophe ('matts') and aliases."""
+    key = normalize_name(raw_name)
+    names = df["name"].str.lower()
+    rows = df[names == key]
+    if rows.empty and key.endswith("s"):
+        rows = df[names == NAME_ALIASES.get(key[:-1], key[:-1])]
+    return rows.dropna().to_dict("records")
 
 class ActionGetContactInfo(Action):
 
@@ -13,15 +42,15 @@ class ActionGetContactInfo(Action):
         name = next(tracker.get_latest_entity_values("name"), None)
 
         if name:
-            contact_info = df[df['name'].str.lower() == name.lower()].dropna().to_dict('records')
+            contact_info = find_records(df, name)
             if contact_info:
                 detail = contact_info[0]
+                name = detail['name']
                 latest_intent = tracker.latest_message['intent'].get('name')
 
-                if latest_intent == "ask_phone":
-                    message = f"{detail['phone']}"
-                elif latest_intent == "ask_email":
-                    message = f"{detail['email']}"
+                # Phone and email are not shared; visitors are sent to LinkedIn.
+                if latest_intent in ("ask_phone", "ask_email"):
+                    message = f"The best way to reach {name} is on LinkedIn: {detail['linkedin']}"
                 else:
                     message = f"I don't have contact information for {name}."
             else:
@@ -42,9 +71,10 @@ class ActionGetPersonalDetails(Action):
         name = next(tracker.get_latest_entity_values("name"), None)
 
         if name:
-            personal_details = df[df['name'].str.lower() == name.lower()].dropna().to_dict('records')
+            personal_details = find_records(df, name)
             if personal_details:
                 detail = personal_details[0]
+                name = detail['name']
                 latest_intent = tracker.latest_message['intent'].get('name')
 
                 if latest_intent == "ask_birth_date":
@@ -72,14 +102,11 @@ class ActionGetJobDetails(Action):
         df = pd.read_csv('resume.csv')
         name = next(tracker.get_latest_entity_values("name"), None)
         
-        # Normalize the name
-        if name and name.lower() == "number 2":
-            name = "Matt"
-
         if name:
-            job_details = df[df['name'].str.lower() == name.lower()].dropna().to_dict('records')
+            job_details = find_records(df, name)
             if job_details:
                 detail = job_details[0]
+                name = detail['name']
                 latest_intent = tracker.latest_message['intent'].get('name')
 
                 if latest_intent == "ask_company":
@@ -110,9 +137,10 @@ class ActionGetEducationDetails(Action):
         name = next(tracker.get_latest_entity_values("name"), None)
 
         if name:
-            education_details = df[df['name'].str.lower() == name.lower()].dropna().to_dict('records')
+            education_details = find_records(df, name)
             if education_details:
                 detail = education_details[0]
+                name = detail['name']
                 latest_intent = tracker.latest_message['intent'].get('name')
 
                 if latest_intent == "ask_college":

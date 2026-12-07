@@ -1,0 +1,3 @@
+# Option B endpoints: the action server is the "actions" compose service.
+action_endpoint:
+  url: "http://actions:5055/webhook"
